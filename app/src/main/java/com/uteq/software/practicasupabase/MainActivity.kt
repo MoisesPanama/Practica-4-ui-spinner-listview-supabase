@@ -5,10 +5,8 @@ import android.widget.ImageView
 import android.widget.ListView
 import android.widget.SimpleAdapter
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -16,6 +14,7 @@ import com.uteq.software.practicasupabase.data.SupabaseManager
 import com.uteq.software.practicasupabase.models.Alumno
 import com.uteq.software.practicasupabase.models.Materia
 import com.uteq.software.practicasupabase.utils.SupabaseErrorHandler
+import com.uteq.software.practicasupabase.utils.aplicarDisenoUteq
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Order
@@ -27,14 +26,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        val pad = (20 * resources.displayMetrics.density).toInt()
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(bars.left + pad, bars.top + pad, bars.right + pad, bars.bottom + pad)
-            insets
-        }
+        aplicarDisenoUteq(findViewById(R.id.main), findViewById(R.id.encabezado), findViewById(R.id.contenido))
 
         // Selector de nivel: position empieza en 0, el nivel 1 es position + 1
         val listaNiveles = findViewById<MaterialAutoCompleteTextView>(R.id.listaNiveles)
@@ -97,6 +90,8 @@ class MainActivity : AppCompatActivity() {
                 val alumnos = SupabaseManager.client.from("alumnos")
                     .select { order("nombres", Order.ASCENDING) }
                     .decodeList<Alumno>()
+
+                findViewById<TextView>(R.id.txtTotal).text = "${alumnos.size} alumnos"
 
                 val datos = alumnos.map {
                     mapOf(

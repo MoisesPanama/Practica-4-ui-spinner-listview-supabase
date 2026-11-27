@@ -4,14 +4,12 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.uteq.software.practicasupabase.data.SupabaseManager
 import com.uteq.software.practicasupabase.models.Materia
 import com.uteq.software.practicasupabase.utils.SupabaseErrorHandler
+import com.uteq.software.practicasupabase.utils.aplicarDisenoUteq
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Order
 import kotlinx.coroutines.CancellationException
@@ -25,14 +23,8 @@ class MainActivity2 : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main2)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val pad = (20 * resources.displayMetrics.density).toInt()
-            v.setPadding(systemBars.left + pad, systemBars.top + pad, systemBars.right + pad, systemBars.bottom + pad)
-            insets
-        }
+        aplicarDisenoUteq(findViewById(R.id.main), findViewById(R.id.encabezado), findViewById(R.id.contenido))
 
         listaNiveles = findViewById(R.id.listaNiveles)
         actvMaterias = findViewById(R.id.actvmaterias)

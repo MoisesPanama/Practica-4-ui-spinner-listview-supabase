@@ -7,23 +7,38 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     android:orientation="vertical"
-    android:padding="20dp"
     tools:context=".MainActivity2">
 
-    <!-- Encabezado: logo UTEQ + título -->
+    <!-- Encabezado verde (estilo web UTEQ): logo + título -->
     <LinearLayout
+        android:id="@+id/encabezado"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_encabezado"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
 
-        <ImageView
-            android:id="@+id/imageView"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="72dp"
             android:layout_height="72dp"
-            android:contentDescription="Logo UTEQ"
-            android:scaleType="fitCenter"
-            android:src="@drawable/utq" />
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Logo UTEQ"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/utq" />
+        </com.google.android.material.card.MaterialCardView>
 
         <LinearLayout
             android:layout_width="0dp"
@@ -37,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:text="Materias UTEQ"
                 android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                android:textColor="@color/uteq_verde_oscuro"
+                android:textColor="@color/white"
                 android:textStyle="bold" />
 
             <TextView
@@ -45,53 +60,68 @@
                 android:layout_height="wrap_content"
                 android:text="Práctica 03 · Selector de materias"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="@color/texto_secundario" />
+                android:textColor="@color/texto_sobre_verde" />
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_linea_dorada" />
         </LinearLayout>
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
-        style="@style/Tarjeta"
+    <!-- Contenido -->
+    <LinearLayout
+        android:id="@+id/contenido"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Tarjeta"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_height="wrap_content">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilNiveles"
-                style="@style/Selector"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Semestre"
-                app:startIconDrawable="@drawable/ic_semestre">
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <AutoCompleteTextView
-                    android:id="@+id/listaNiveles"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNiveles"
+                    style="@style/Selector"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:hint="Semestre"
+                    app:startIconDrawable="@drawable/ic_semestre">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilMaterias"
-                style="@style/Selector"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Materia"
-                app:startIconDrawable="@drawable/ic_materia">
+                    <AutoCompleteTextView
+                        android:id="@+id/listaNiveles"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <AutoCompleteTextView
-                    android:id="@+id/actvmaterias"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilMaterias"
+                    style="@style/Selector"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
-            </com.google.android.material.textfield.TextInputLayout>
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+                    android:layout_marginTop="12dp"
+                    android:hint="Materia"
+                    app:startIconDrawable="@drawable/ic_materia">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/actvmaterias"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
 </LinearLayout>

@@ -8,6 +8,10 @@
     <color name="uteq_verde_claro">#FFDCEFDF</color>
     <color name="uteq_verde_oscuro">#FF0B3D18</color>
     <color name="uteq_dorado">#FFC99A1A</color>
+    <!-- Verde del encabezado de la web uteq.edu.ec -->
+    <color name="uteq_verde_web">#FF0E7A35</color>
+    <color name="uteq_verde_profundo">#FF05501F</color>
+    <color name="texto_sobre_verde">#FFD7EEDC</color>
     <color name="uteq_dorado_claro">#FFFFF1CC</color>
 
     <color name="texto_principal">#FF1C1B1F</color>
