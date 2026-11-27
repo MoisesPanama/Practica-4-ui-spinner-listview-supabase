@@ -1,9 +1,40 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PracticaSupabase" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Tema claro Material 3 con fondo blanco y colores UTEQ -->
+    <style name="Base.Theme.PracticaSupabase" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/uteq_verde</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/uteq_verde_claro</item>
+        <item name="colorOnPrimaryContainer">@color/uteq_verde_oscuro</item>
+        <item name="colorSecondary">@color/uteq_dorado</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/uteq_dorado_claro</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorOutline">@color/borde</item>
+        <item name="colorSurfaceContainerHighest">@color/white</item>
+        <item name="colorSurfaceContainer">@color/white</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.PracticaSupabase" parent="Base.Theme.PracticaSupabase" />
+
+    <!-- Tarjetas con borde suave y esquinas redondeadas -->
+    <style name="Tarjeta" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="strokeColor">@color/borde</item>
+        <item name="cardCornerRadius">20dp</item>
+    </style>
+
+    <!-- Selectores desplegables (Exposed Dropdown Menu) -->
+    <style name="Selector" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/uteq_verde</item>
+    </style>
 </resources>

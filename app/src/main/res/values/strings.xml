@@ -1,15 +1,39 @@
 <resources>
     <string name="app_name">PracticaSupabase</string>
     <string-array name="niveles">
-        <item>Primer Semestre</item>
-        <item>Segundo Semestre</item>
-        <item>Tercer Semestre</item>
-        <item>Cuarto Semestre</item>
-        <item>Quinto Semestre</item>
-        <item>Sexto Semestre</item>
-        <item>Séptimo Semestre</item>
-        <item>Octavo Semestre</item>
-        <item>Noveno Semestre</item>
-        <item>Décimo Semestre</item>
+        <item>Primer nivel</item>
+        <item>Segundo nivel</item>
+        <item>Tercer nivel</item>
+        <item>Cuarto nivel</item>
+        <item>Quinto nivel</item>
+        <item>Sexto nivel</item>
+        <item>Séptimo nivel</item>
+        <item>Octavo nivel</item>
+    </string-array>
+
+    <!-- Arreglos de la guía original (ejercicios adicionales) -->
+    <string-array name="meses">
+        <item>Enero</item>
+        <item>Febrero</item>
+        <item>Marzo</item>
+        <item>Abril</item>
+        <item>Mayo</item>
+        <item>Junio</item>
+        <item>Julio</item>
+        <item>Agosto</item>
+        <item>Septiembre</item>
+        <item>Octubre</item>
+        <item>Noviembre</item>
+        <item>Diciembre</item>
+    </string-array>
+
+    <string-array name="dias">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
     </string-array>
 </resources>

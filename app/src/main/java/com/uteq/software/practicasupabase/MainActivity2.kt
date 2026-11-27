@@ -29,7 +29,8 @@ class MainActivity2 : AppCompatActivity() {
         setContentView(R.layout.activity_main2)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val pad = (20 * resources.displayMetrics.density).toInt()
+            v.setPadding(systemBars.left + pad, systemBars.top + pad, systemBars.right + pad, systemBars.bottom + pad)
             insets
         }
 
@@ -62,7 +63,7 @@ class MainActivity2 : AppCompatActivity() {
         consultaMaterias = lifecycleScope.launch {
             try {
                 val materias = SupabaseManager.client
-                    .from("materias_copia")
+                    .from("materias")
                     .select {
                         filter { eq("nivel", nivel) }
                         order("nombre", Order.ASCENDING)
